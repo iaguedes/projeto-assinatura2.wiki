@@ -1,4 +1,8 @@
-`sequenceDiagram
+````markdown
+## Diagrama de Sequência
+
+```mermaid
+sequenceDiagram
 
 participant Assinante
 participant Sistema
@@ -42,4 +46,4 @@ else Pagamento recusado
     Operadora-->>ServicoPagamento: Erro
     ServicoPagamento-->>Sistema: Recusado
     Sistema-->>Assinante: Falha no pagamento
-end`
+end
