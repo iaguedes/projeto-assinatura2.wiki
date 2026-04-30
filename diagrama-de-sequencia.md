@@ -1,4 +1,4 @@
-## Diagrama de Sequência
+`## Diagrama de Sequência
 
 ![Sequência](https://kroki.io/plantuml/png/@startuml
 actor Assinante
@@ -40,4 +40,4 @@ else Pagamento recusado
     Sistema -> Assinante: Informar falha
 end
 
-@enduml)
+@enduml)`
