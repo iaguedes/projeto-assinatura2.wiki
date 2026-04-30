@@ -19,3 +19,18 @@ H -->|Não| J[Erro pagamento]
 I --> K[Fim]
 J --> K
 Z --> K
+
+````
+
+# Caso de Uso: Assinar Serviço de Feira
+
+## Atores
+- Assinante
+- Operadora de Cartão
+
+## Fluxo Principal
+(Resumo do PDF)
+
+## Diagramas relacionados
+- Diagrama de Sequência
+- Diagrama de Classes
