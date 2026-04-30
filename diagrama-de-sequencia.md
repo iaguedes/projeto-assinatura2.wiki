@@ -44,3 +44,19 @@ else Pagamento recusado
     ServicoPagamento-->>Sistema: Recusado
     Sistema-->>Assinante: Falha no pagamento
 end
+
+
+
+
+### Descrição
+
+O diagrama de sequência representa o fluxo do processo de assinatura do serviço de feira.
+
+O processo inicia com a validação do celular do assinante via SMS.  
+Após validação, o sistema apresenta os planos disponíveis.
+
+O assinante seleciona um plano e escolhe os produtos (frutas, legumes e verduras), que são armazenados na cesta.
+
+Em seguida, o usuário informa o endereço e os dados de pagamento.
+
+O sistema valida o pagamento junto à operadora e, caso aprovado, confirma a assinatura e gera um protocolo.
