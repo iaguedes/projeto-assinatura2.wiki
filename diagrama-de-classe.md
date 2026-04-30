@@ -1,54 +1,19 @@
-### ## Diagrama de Classes
+```mermaid
+flowchart TD
 
-![Classes](https://kroki.io/plantuml/png/@startuml
+A[Início] --> B[Informar celular]
+B --> C[Validar código SMS]
+C --> D[Selecionar plano]
+D --> E[Escolher frutas]
+E --> F[Escolher legumes]
+F --> G[Escolher verduras]
+G --> H[Revisar cesta]
+H --> I[Informar endereço]
+I --> J[Realizar pagamento]
+J --> K{Pagamento aprovado?}
 
-class Assinante {
-  id
-  nome
-  celular
-}
+K -- Sim --> L[Gerar protocolo]
+L --> M[Fim]
 
-class Endereco {
-  rua
-  cidade
-  cep
-}
-
-class Plano {
-  id
-  nome
-  valor
-}
-
-class Assinatura {
-  id
-  status
-  data
-  protocolo
-}
-
-class Cesta {
-  id
-}
-
-class Item {
-  id
-  nome
-  tipo
-  quantidade
-}
-
-class Pagamento {
-  id
-  valor
-  status
-}
-
-Assinante "1" -- "1" Assinatura
-Assinante "1" -- "1" Endereco
-Assinatura "1" -- "1" Plano
-Assinatura "1" -- "1" Cesta
-Cesta "1" -- "*" Item
-Assinatura "1" -- "1" Pagamento
-
-@enduml)
+K -- Não --> J
+```
