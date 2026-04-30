@@ -1,6 +1,3 @@
-````markdown
-## Diagrama de Sequência
-
 ```mermaid
 sequenceDiagram
 
