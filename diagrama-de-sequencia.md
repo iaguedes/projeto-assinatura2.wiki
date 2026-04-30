@@ -1,43 +1,45 @@
-`## Diagrama de Sequência
+sequenceDiagram
 
-![Sequência](https://kroki.io/plantuml/png/@startuml
-actor Assinante
+participant Assinante
 participant Sistema
-participant "Servico SMS" as SMS
-participant "Operadora Cartao" as Pagamento
-database BD
+participant ServicoSMS
+participant ServicoPagamento
+participant Operadora
+participant BD
 
-Assinante -> Sistema: Informar celular
-Sistema -> SMS: Enviar codigo
-Assinante -> Sistema: Informar codigo
-Sistema -> Sistema: Validar codigo
+Assinante->>Sistema: Informar celular
+Sistema->>ServicoSMS: Enviar código
+ServicoSMS-->>Assinante: Código SMS
+Assinante->>Sistema: Informar código
+Sistema->>Sistema: Validar código
 
-Sistema -> BD: Buscar planos
-Sistema -> Assinante: Exibir planos
-Assinante -> Sistema: Selecionar plano
+Sistema->>BD: Buscar planos
+Sistema->>Assinante: Exibir planos
+Assinante->>Sistema: Selecionar plano
 
 loop Escolha de produtos
-    Sistema -> BD: Buscar itens
-    Sistema -> Assinante: Exibir itens
-    Assinante -> Sistema: Selecionar itens
-    Sistema -> BD: Salvar itens
+    Sistema->>BD: Buscar itens
+    Sistema->>Assinante: Exibir itens
+    Assinante->>Sistema: Selecionar itens
+    Sistema->>BD: Salvar itens
 end
 
-Sistema -> Assinante: Solicitar endereco
-Assinante -> Sistema: Informar endereco
-Sistema -> BD: Salvar endereco
+Sistema->>Assinante: Solicitar endereço
+Assinante->>Sistema: Informar endereço
+Sistema->>BD: Salvar endereço
 
-Sistema -> Assinante: Solicitar pagamento
-Assinante -> Sistema: Informar cartao
-Sistema -> Pagamento: Validar pagamento
+Sistema->>Assinante: Solicitar pagamento
+Assinante->>Sistema: Informar pagamento
+Sistema->>ServicoPagamento: Processar pagamento
+ServicoPagamento->>Operadora: Validar pagamento
 
 alt Pagamento aprovado
-    Pagamento -> Sistema: OK
-    Sistema -> BD: Salvar assinatura
-    Sistema -> Assinante: Confirmar + protocolo
+    Operadora-->>ServicoPagamento: OK
+    ServicoPagamento-->>Sistema: Aprovado
+    Sistema->>BD: Salvar assinatura
+    Sistema-->>Assinante: Confirmação + protocolo
 else Pagamento recusado
-    Pagamento -> Sistema: Erro
-    Sistema -> Assinante: Informar falha
+    Operadora-->>ServicoPagamento: Erro
+    ServicoPagamento-->>Sistema: Recusado
+    Sistema-->>Assinante: Falha no pagamento
 end
-
-@enduml)`
