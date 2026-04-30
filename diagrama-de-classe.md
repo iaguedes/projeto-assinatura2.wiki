@@ -1,4 +1,4 @@
-`## Diagrama de Classes
+### ## Diagrama de Classes
 
 ![Classes](https://kroki.io/plantuml/png/@startuml
 
@@ -51,4 +51,4 @@ Assinatura "1" -- "1" Cesta
 Cesta "1" -- "*" Item
 Assinatura "1" -- "1" Pagamento
 
-@enduml)`
+@enduml)
